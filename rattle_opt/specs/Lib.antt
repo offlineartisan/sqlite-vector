@@ -1,0 +1,8 @@
+from Prim.Native.Nat use bit_and, ℕ
+from native.Bool use eqb
+from std.Bool use Bool, cond, false, true
+abbrev pub conflict : ℕ → ℕ → ℕ → Bool
+conflict x y inf =
+    let different = cond (eqb x y) false true in
+    cond (eqb (bit_and x 0x7fff) inf) different
+        (cond (eqb (bit_and y 0x7fff) inf) different false)
